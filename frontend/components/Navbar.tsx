@@ -3,27 +3,41 @@
 import Link from "next/link";
 import { useAuth } from "@/lib/auth";
 
+const links = [
+  { href: "/dashboard", label: "Dashboard" },
+  { href: "/languages", label: "Sprachen" },
+  { href: "/grammar", label: "Grammatik" },
+  { href: "/vocabulary", label: "Vokabeln" },
+  { href: "/review", label: "Review" },
+  { href: "/exercises", label: "Übungen" },
+  { href: "/lessons", label: "Lektionen" },
+  { href: "/chat", label: "Chat" },
+  { href: "/speaking", label: "Sprechen" },
+  { href: "/session", label: "Session" },
+  { href: "/leaderboard", label: "Ranking" },
+  { href: "/achievements", label: "Awards" },
+  { href: "/notifications", label: "Inbox" },
+  { href: "/feedback", label: "Feedback" },
+  { href: "/profile", label: "Profil" },
+];
+
 export default function Navbar() {
   const { user, logout, loading } = useAuth();
 
   return (
     <header className="border-b border-slate-200 bg-white">
-      <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-2 px-4 py-3">
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-4 py-3">
         <Link href="/" className="text-lg font-semibold text-brand-700">
           LinguaStruct
         </Link>
-        <nav className="flex flex-wrap items-center gap-3 text-sm">
+        <nav className="flex max-w-full flex-wrap items-center gap-2 text-xs sm:text-sm">
           {!loading && user ? (
             <>
-              <Link href="/dashboard">Dashboard</Link>
-              <Link href="/grammar">Grammatik</Link>
-              <Link href="/vocabulary">Vokabeln</Link>
-              <Link href="/review">Review</Link>
-              <Link href="/exercises">Übungen</Link>
-              <Link href="/profile">Profil</Link>
-              <span className="hidden text-slate-500 sm:inline">
-                {user.full_name || user.email}
-              </span>
+              {links.map((l) => (
+                <Link key={l.href} href={l.href} className="rounded px-1.5 py-1 hover:bg-slate-100">
+                  {l.label}
+                </Link>
+              ))}
               <button
                 type="button"
                 onClick={logout}
