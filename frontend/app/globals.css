@@ -13,3 +13,7 @@ body {
 a {
   @apply text-brand-600 hover:text-brand-700;
 }
+
+input, select, textarea {
+  @apply outline-none focus:border-brand-500 focus:ring-1 focus:ring-brand-500;
+}
