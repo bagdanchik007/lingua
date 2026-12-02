@@ -1,10 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import AuthGuard from "@/components/AuthGuard";
+import PageHeader from "@/components/PageHeader";
 import Spinner from "@/components/Spinner";
+import Alert from "@/components/Alert";
 import Card from "@/components/Card";
+import Section from "@/components/Section";
+import LinkCard from "@/components/LinkCard";
+import StatBadge from "@/components/StatBadge";
+import ProgressBar from "@/components/ProgressBar";
 import { getAdaptiveNext, getDashboard } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 
@@ -25,67 +30,52 @@ export default function DashboardPage() {
       .finally(() => setLoading(false));
   }, []);
 
+  const today = data?.today as
+    | { minutes_studied?: number; goal_reached?: boolean; goal_minutes?: number }
+    | undefined;
+  const minutes = today?.minutes_studied ?? 0;
+  const goal = today?.goal_minutes ?? user?.daily_goal_minutes ?? 15;
+
   return (
     <AuthGuard>
-      <div className="space-y-6">
-        <div>
-          <h1 className="text-2xl font-bold">Dashboard</h1>
-          <p className="text-slate-600">
-            Hallo {user?.full_name || user?.email} · Fokus DE &amp; EN
-          </p>
-        </div>
+      <PageHeader
+        title="Dashboard"
+        subtitle={`Hallo ${user?.full_name || user?.email || ""} · Fokus DE & EN`}
+      />
+      {loading && <Spinner />}
+      {error && <Alert variant="warning">{error}</Alert>}
 
-        {loading && <Spinner />}
-        {error && (
-          <div className="rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-800">
-            {error} — Backend gestartet und geseedet?
+      {data && (
+        <div className="space-y-6">
+          <div className="grid grid-cols-3 gap-3">
+            <StatBadge
+              label="Streak"
+              value={(data.streak as { current_streak?: number })?.current_streak ?? "–"}
+            />
+            <StatBadge label="Heute" value={`${minutes} min`} />
+            <StatBadge label="Ziel" value={today?.goal_reached ? "OK" : "Offen"} />
           </div>
-        )}
 
-        {data && (
-          <div className="grid gap-4 sm:grid-cols-3">
-            <Card title="Streak">
-              <p className="text-2xl font-semibold text-brand-800">
-                {(data.streak as { current_streak?: number })?.current_streak ?? "–"}
-              </p>
-            </Card>
-            <Card title="Heute (Min)">
-              <p className="text-2xl font-semibold text-brand-800">
-                {(data.today as { minutes_studied?: number })?.minutes_studied ?? 0}
-              </p>
-            </Card>
-            <Card title="Tagesziel">
-              <p className="text-2xl font-semibold text-brand-800">
-                {(data.today as { goal_reached?: boolean })?.goal_reached ? "Erreicht" : "Offen"}
-              </p>
-            </Card>
-          </div>
-        )}
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <Card title="Schnellstart">
-            <ul className="space-y-2 text-sm">
-              <li>
-                <Link href="/review" className="font-medium">
-                  SRS Vokabel-Review →
-                </Link>
-              </li>
-              <li>
-                <Link href="/exercises" className="font-medium">
-                  Übungen starten →
-                </Link>
-              </li>
-              <li>
-                <Link href="/grammar" className="font-medium">
-                  Grammatik ansehen →
-                </Link>
-              </li>
-            </ul>
+          <Card title="Tagesfortschritt">
+            <ProgressBar value={minutes} max={goal || 15} />
+            <p className="mt-2 text-xs text-slate-500">
+              {minutes} / {goal} Minuten
+            </p>
           </Card>
-          <Card title="Adaptiv">
+
+          <Section title="Schnellstart">
+            <div className="grid gap-3 sm:grid-cols-2">
+              <LinkCard href="/review" title="Review" description="SRS Vokabeln üben" />
+              <LinkCard href="/exercises" title="Übungen" description="Grammatik trainieren" />
+              <LinkCard href="/learn" title="Lern-Hub" description="Alle Aktivitäten" />
+              <LinkCard href="/chat" title="KI-Chat" description="Konversation üben" />
+            </div>
+          </Section>
+
+          <Card title="Adaptive Empfehlung">
             <p className="text-sm text-slate-600">
               {(adaptive?.message as string) ||
-                "Lerne weiter – Empfehlungen erscheinen mit mehr Übungsdaten."}
+                "Mit mehr Übungen erscheinen hier personalisierte Tipps."}
             </p>
             {adaptive?.focus && (
               <p className="mt-2 text-xs uppercase tracking-wide text-slate-400">
@@ -94,7 +84,7 @@ export default function DashboardPage() {
             )}
           </Card>
         </div>
-      </div>
+      )}
     </AuthGuard>
   );
 }
