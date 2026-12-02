@@ -2,14 +2,12 @@ import Link from "next/link";
 
 export default function HomePage() {
   return (
-    <div className="space-y-8 py-8">
+    <div className="space-y-8 py-4">
       <section className="rounded-2xl bg-gradient-to-br from-brand-700 to-brand-900 px-8 py-14 text-white shadow-lg">
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          LinguaStruct
-        </h1>
+        <p className="text-sm font-medium text-brand-100">Roadmap-Fokus: Deutsch &amp; Englisch</p>
+        <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-4xl">LinguaStruct</h1>
         <p className="mt-3 max-w-xl text-brand-100">
-          Strukturiertes Sprachenlernen mit klaren CEFR-Niveaus, echter Grammatik
-          und intelligentem Vokabeltraining. Zuerst: <strong>Deutsch &amp; Englisch</strong>.
+          Strukturiertes Sprachenlernen mit CEFR-Niveaus, echter Grammatik und SRS-Vokabeltraining.
         </p>
         <div className="mt-6 flex flex-wrap gap-3">
           <Link
@@ -29,23 +27,11 @@ export default function HomePage() {
 
       <section className="grid gap-4 sm:grid-cols-3">
         {[
-          {
-            title: "Grammatik-first",
-            text: "Erklärungen und Übungen statt nur Gamification.",
-          },
-          {
-            title: "Klare Niveaus",
-            text: "CEFR mit Unterstufen – du weißt immer, wo du stehst.",
-          },
-          {
-            title: "SRS Vokabeln",
-            text: "Spaced Repetition für langfristiges Behalten.",
-          },
+          { title: "Grammatik-first", text: "Erklärungen und Übungen statt reiner Gamification." },
+          { title: "Klare Niveaus", text: "CEFR mit Unterstufen – du weißt, wo du stehst." },
+          { title: "SRS & KI", text: "Spaced Repetition plus optionaler Sprach-Chat." },
         ].map((card) => (
-          <div
-            key={card.title}
-            className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm"
-          >
+          <div key={card.title} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
             <h2 className="font-semibold text-brand-800">{card.title}</h2>
             <p className="mt-2 text-sm text-slate-600">{card.text}</p>
           </div>
