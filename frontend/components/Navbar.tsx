@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useAuth } from "@/lib/auth";
+import ThemeToggle from "@/components/ThemeToggle";
 
 const primary = [
   { href: "/dashboard", label: "Dashboard" },
@@ -23,6 +24,9 @@ const more = [
   { href: "/achievements", label: "Awards" },
   { href: "/notifications", label: "Inbox" },
   { href: "/feedback", label: "Feedback" },
+  { href: "/favorites", label: "Favoriten" },
+  { href: "/search", label: "Suche" },
+  { href: "/settings", label: "Settings" },
 ];
 
 export default function Navbar() {
@@ -58,10 +62,11 @@ export default function Navbar() {
                   ))}
                 </div>
               </details>
+              <ThemeToggle />
               <button
                 type="button"
                 onClick={logout}
-                className="rounded-md bg-slate-100 px-3 py-1.5 hover:bg-slate-200"
+                className="rounded-md bg-slate-100 px-3 py-1.5 hover:bg-slate-200 dark:bg-slate-800"
               >
                 Logout
               </button>
