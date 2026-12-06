@@ -10,6 +10,7 @@ import Section from "@/components/Section";
 import LinkCard from "@/components/LinkCard";
 import StatBadge from "@/components/StatBadge";
 import ProgressBar from "@/components/ProgressBar";
+import StreakBanner from "@/components/StreakBanner";
 import { getAdaptiveNext, getDashboard } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 
@@ -47,6 +48,10 @@ export default function DashboardPage() {
 
       {data && (
         <div className="space-y-6">
+          <StreakBanner
+            current={(data.streak as { current_streak?: number })?.current_streak ?? 0}
+            longest={(data.streak as { longest_streak?: number })?.longest_streak}
+          />
           <div className="grid grid-cols-3 gap-3">
             <StatBadge
               label="Streak"
