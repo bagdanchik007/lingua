@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import AuthGuard from "@/components/AuthGuard";
 import Spinner from "@/components/Spinner";
 import EmptyState from "@/components/EmptyState";
+import KeyboardHint from "@/components/KeyboardHint";
 import { getDueVocabulary, reviewVocabulary } from "@/lib/api";
 
 type DueItem = {
@@ -63,6 +64,7 @@ export default function ReviewPage() {
         <div>
           <h1 className="text-2xl font-bold">Vokabel-Review (SRS)</h1>
           <p className="text-sm text-slate-600">Bewerte, wie gut du das Wort konntest (0–5).</p>
+        <KeyboardHint keys="0-5" label="Qualität nach dem Aufdecken" />
         </div>
 
         {loading && <Spinner />}
