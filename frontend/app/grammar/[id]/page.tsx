@@ -8,6 +8,7 @@ import PageHeader from "@/components/PageHeader";
 import Spinner from "@/components/Spinner";
 import Alert from "@/components/Alert";
 import { getGrammarTopic } from "@/lib/api";
+import ReportButton from "@/components/ReportButton";
 
 export default function GrammarDetailPage() {
   const params = useParams();
@@ -53,6 +54,9 @@ export default function GrammarDetailPage() {
                 </p>
               </>
             )}
+                      <div className="mt-4">
+              <ReportButton resourceType="grammar" resourceId={topic.id} />
+            </div>
           </article>
         </div>
       )}
