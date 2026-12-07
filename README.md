@@ -1,75 +1,69 @@
-# LinguaStruct
+# LinguaStruct API
 
-**Die strukturierte Sprachlern-Plattform** – Grammatik-first, klare Niveaus und intelligentes Lernen.
+Backend for a grammar-first language learning platform (German & English focus).
 
-LinguaStruct ist eine moderne Alternative zu klassischen Sprach-Apps. Statt nur gamifizierter Mini-Übungen setzen wir auf systematischen Grammatik-Aufbau, echte Erklärungen und adaptive Wiederholung.
+## Stack
 
----
+- Python 3.11+ / FastAPI
+- SQLAlchemy 2.0 + Alembic
+- PostgreSQL (SQLite for tests)
+- JWT auth (access + refresh)
+- Pydantic v2 settings
 
-## Vision
+## Architecture
 
-Eine Lernplattform, die:
+```
+app/
+  api/v1/     # HTTP routers (thin)
+  services/   # business logic
+  models/     # SQLAlchemy ORM
+  schemas/    # request/response DTOs
+  core/       # config, security, errors, db
+  middleware/ # request-id, security headers, timing
+  utils/      # pagination, validators, cache
+```
 
-- Klare und nachvollziehbare Niveaustufen bietet (CEFR + Unterstufen)
-- Grammatik endlich richtig erklärt
-- Wortschatz intelligent wiederholt (Spaced Repetition)
-- Mit KI sprechen und chatten lässt
-- Später echte Gespräche mit anderen Lernenden ermöglicht
+## Setup
 
-**Zielsprachen (geplant):**
-- Deutsch ↔ Englisch
-- Deutsch ↔ Französisch
-- Italienisch, Spanisch, Russisch
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+pip install -r requirements.txt
+cp .env.example .env
+# set SECRET_KEY and DATABASE_URL
+uvicorn app.main:app --reload
+```
 
----
+Docs: http://127.0.0.1:8000/docs
 
-## Features
+## Auth flow
 
-### Aktuell verfügbar
-- Benutzer-System mit JWT-Authentifizierung
-- Sprachen & Level-Verwaltung (CEFR-basiert)
-- Grammatik-Themen mit ausführlichen Erklärungen
-- Wortschatz-Modul inkl. Spaced-Repetition-System
-- Übungs-Tracking & persönliche Statistiken
-- KI-Chat & SprechenOrt (Grundgerüst)
+1. `POST /api/v1/auth/register` — create account  
+2. `POST /api/v1/auth/login` — OAuth2 password form → access + refresh tokens  
+3. `Authorization: Bearer <access_token>` on protected routes  
+4. `POST /api/v1/auth/refresh` — rotate tokens with refresh token  
 
-### In Planung / Nächste Ausbaustufen
-- Adaptive Schwierigkeitsanpassung
-- Schwachstellen-Analyse („Du hast Probleme mit dem Konjunktiv II“)
-- Echte KI-Gespräche (LLM-Anbindung)
-- Aussprache-Training mit Speech-to-Text
-- Gespräche mit echten Usern (Matching)
-- Detaillierte Lernpfade pro Sprache
-- Admin-Bereich für Content-Management
+## Database
 
----
+- Default: PostgreSQL via `DATABASE_URL`
+- Create tables: `python scripts/create_tables.py`
+- Alembic: `alembic revision --autogenerate -m "msg"` / `alembic upgrade head`
+- Seed sample content: `POST /api/v1/admin/seed` (authenticated)
 
-## Tech Stack
+## Tests
 
-| Bereich              | Technologie              |
-|----------------------|--------------------------|
-| Backend              | Python, FastAPI          |
-| Datenbank            | PostgreSQL + SQLAlchemy 2.0 |
-| Authentifizierung    | JWT + OAuth2             |
-| Validierung          | Pydantic v2              |
-| Spaced Repetition    | Eigenes SM-2-ähnliches System |
-| KI (geplant)         | OpenAI / lokale Modelle  |
-| Migrationen          | Alembic                  |
+```bash
+pytest
+```
 
----
+Tests use an in-memory SQLite database and FastAPI `TestClient`.
 
-## Projektstruktur
+## Health
 
-```text
-linguastruct/
-├── app/
-│   ├── api/v1/          # Alle API-Endpunkte
-│   ├── core/            # Config, Security, Database
-│   ├── models/          # SQLAlchemy Models
-│   ├── schemas/         # Pydantic Schemas
-│   ├── services/        # Business Logic
-│   └── main.py
-├── alembic/             # Datenbank-Migrationen
-├── tests/
-├── requirements.txt
-└── README.md
+- `GET /health` — liveness + dependency status  
+- `GET /ready` — readiness (database)  
+- `GET /version` — build version  
+
+## License
+
+MIT
