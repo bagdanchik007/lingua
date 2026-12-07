@@ -1,3 +1,8 @@
+## 1.2.0
+- Domain error handlers
+- Refresh tokens
+- Stronger auth tests
+
 # Changelog
 
 ## 1.1.0
