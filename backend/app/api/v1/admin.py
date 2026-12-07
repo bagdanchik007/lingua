@@ -9,6 +9,7 @@ from app.services.achievement_service import ensure_default_achievements
 from app.services.seed_en import seed_english_basics
 from app.services.seed_de_extra import seed_german_extra_vocab
 from app.services.seed_grammar_de_en import seed_extra_grammar
+from app.services.seed_exercises_extra import seed_extra_exercises
 
 router = APIRouter(prefix="/admin", tags=["admin"])
 
@@ -27,6 +28,7 @@ def run_seed(
     achievements_created = ensure_default_achievements(db)
     en = seed_english_basics(db)
     de_extra = seed_german_extra_vocab(db)
+    extra_ex = seed_extra_exercises(db)
 
     sample_exercises = 0
     try:
@@ -41,6 +43,7 @@ def run_seed(
         "levels_created": lang_result["levels"],
         "grammar_topics_created": grammar_count,
         "extra_grammar_created": extra_grammar,
+        "extra_exercises_created": extra_ex,
         "achievements_created": achievements_created,
         "sample_exercises_created": sample_exercises,
         "english_vocabulary": en.get("vocabulary", 0),
