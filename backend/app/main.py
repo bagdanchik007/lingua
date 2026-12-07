@@ -4,6 +4,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
 from app.core.logging import setup_logging
 from app.core.health import full_health
+from app.core.version import __version__
+from app.core.errors import register_exception_handlers
 from app.middleware.request_id import RequestIdMiddleware
 from app.middleware.security_headers import SecurityHeadersMiddleware
 from app.middleware.timing import TimingMiddleware
@@ -23,10 +25,12 @@ app = FastAPI(
     openapi_url=f"{settings.API_V1_STR}/openapi.json",
     docs_url="/docs",
     redoc_url="/redoc",
-    version="1.1.0",
+    version=__version__,
     contact={"name": "LinguaStruct", "email": "dev@linguastruct.local"},
     license_info={"name": "MIT"},
 )
+
+register_exception_handlers(app)
 
 app.add_middleware(TimingMiddleware)
 app.add_middleware(SecurityHeadersMiddleware)
@@ -57,14 +61,14 @@ def root():
     return {
         "message": "Willkommen bei LinguaStruct API",
         "docs": "/docs",
-        "version": "1.1.0",
+        "version": __version__,
         "environment": settings.ENVIRONMENT,
     }
 
 
 @app.get("/health")
 def health_check():
-    return full_health() | {"version": "1.1.0"}
+    return full_health() | {"version": __version__}
 
 
 @app.get("/ready")
@@ -76,4 +80,4 @@ def readiness_check():
 
 @app.get("/version")
 def version_info():
-    return {"version": "1.1.0", "project": settings.PROJECT_NAME}
+    return {"version": __version__, "project": settings.PROJECT_NAME}
