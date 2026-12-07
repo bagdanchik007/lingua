@@ -5,6 +5,7 @@ import AuthGuard from "@/components/AuthGuard";
 import Spinner from "@/components/Spinner";
 import EmptyState from "@/components/EmptyState";
 import { checkExercise, getExercises, getFocusLanguages } from "@/lib/api";
+import { useToast } from "@/lib/toast";
 
 type Ex = {
   id: number;
@@ -15,6 +16,7 @@ type Ex = {
 };
 
 export default function ExercisesPage() {
+  const { push } = useToast();
   const [list, setList] = useState<Ex[]>([]);
   const [idx, setIdx] = useState(0);
   const [answer, setAnswer] = useState("");
@@ -49,6 +51,7 @@ export default function ExercisesPage() {
     try {
       const res = await checkExercise(current.id, answer.trim());
       setResult(res);
+      push(res.is_correct ? `Richtig! +${res.xp_gained} XP` : "Leider falsch", res.is_correct ? "success" : "error");
     } catch (e) {
       setError(e instanceof Error ? e.message : "Prüfung fehlgeschlagen");
     }
