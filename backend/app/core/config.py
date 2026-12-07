@@ -12,6 +12,8 @@ class Settings(BaseSettings):
     CORS_ORIGINS: str = "*"  # Komma-separiert, z.B. "http://localhost:3000,https://app.example.com"
     ENVIRONMENT: str = "development"
     LOG_LEVEL: str = "INFO"
+    RATE_LIMIT_PER_MINUTE: int = 120
+    AI_RATE_LIMIT_PER_MINUTE: int = 20
 
     model_config = SettingsConfigDict(
         env_file=".env",
