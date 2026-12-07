@@ -10,6 +10,7 @@ const items = [
   { href: "/exercises", label: "Üben" },
   { href: "/chat", label: "Chat" },
   { href: "/profile", label: "Profil" },
+  { href: "/help", label: "Hilfe" },
 ];
 
 export default function MobileNav() {
