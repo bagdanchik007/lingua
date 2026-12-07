@@ -27,6 +27,9 @@ const more = [
   { href: "/favorites", label: "Favoriten" },
   { href: "/search", label: "Suche" },
   { href: "/settings", label: "Settings" },
+  { href: "/history", label: "Historie" },
+  { href: "/social", label: "Partner" },
+  { href: "/help", label: "Hilfe" },
 ];
 
 export default function Navbar() {
